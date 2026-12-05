@@ -1,0 +1,32 @@
+name: Test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Swift version
+        run: swift --version
+      - name: Unit tests
+        run: swift test --enable-code-coverage
+      - name: Coverage (BruklinCore)
+        run: |
+          BIN=$(find .build -path '*bruklinPackageTests.xctest/Contents/MacOS/bruklinPackageTests' | head -1)
+          xcrun llvm-cov report "$BIN" -instr-profile .build/debug/codecov/default.profdata \
+            -ignore-filename-regex='Tests/|\.build/|Sources/Bruklin/' | tee coverage.txt
+          echo '```' >> "$GITHUB_STEP_SUMMARY"; cat coverage.txt >> "$GITHUB_STEP_SUMMARY"; echo '```' >> "$GITHUB_STEP_SUMMARY"
+      - name: Unsigned universal build
+        run: ./scripts/build.sh
+      - name: Check the app bundle
+        run: |
+          lipo -info "build/brüklin.app/Contents/MacOS/bruklin" | grep -q 'x86_64 arm64'
+          plutil -lint "build/brüklin.app/Contents/Info.plist"
+          codesign --verify --verbose "build/brüklin.app"

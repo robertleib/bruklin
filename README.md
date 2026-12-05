@@ -6,7 +6,7 @@
 
 The Mac stays awake, but the screen still turns off and locks:
 
-- 🌙 → ☕ Click the menu bar icon and choose **No Sleep till brüklin**, or **Stay Awake For…** 1–8 hours.
+- 💤 → 🌉 Click the menu bar icon and choose **No Sleep till brüklin**, or **Stay Awake For…** 1–8 hours.
 - 🔒 Closing the lid while brüklin is on turns the screen off and locks it. Your usual screen saver, display sleep and lock settings still apply with the lid open.
 - 🔋 Turns itself off below 15% battery when you're not plugged in (you can change this in Settings).
 - 🚪 Quitting brüklin always restores normal sleep.
@@ -17,7 +17,7 @@ Works on macOS 11 Big Sur and later, on Apple Silicon and Intel Macs.
 
 1. Download `bruklin.zip` from Releases, unzip it, and drag **brüklin** into **Applications**.
 2. Open it. If macOS says it can't verify the developer, open **System Settings → Privacy & Security**, scroll down and click **Open Anyway**. (This happens because the app isn't notarized by Apple.)
-3. In the welcome window, choose **Set Up**. You enter your password once, and after that brüklin can switch sleep on and off without asking again. Prefer not to? Choose **Ask Every Time**.
+3. In the welcome window, choose **Set Up**. You enter your password once, and after that brüklin can switch sleep on and off without asking again. Prefer not to? Choose **Not Now**, and it will ask for your password each time.
 4. Recommended: **System Settings → Lock Screen → Require password after screen saver begins or display is turned off → Immediately**.
 5. Optional: **Settings → Open at Login** in brüklin's menu.
 
@@ -35,13 +35,16 @@ Works on macOS 11 Big Sur and later, on Apple Silicon and Intel Macs.
 
 ## Build from source
 
-You need the Xcode Command Line Tools (`xcode-select --install`).
+You need the Xcode Command Line Tools (`xcode-select --install`). brüklin is a Swift package: the logic lives in `Sources/BruklinCore` and the menu bar UI in `Sources/Bruklin`.
 
 ```sh
+swift test               # run the unit tests
 ./scripts/install.sh     # build and copy to /Applications
 ./scripts/build.sh       # just build: build/brüklin.app and build/bruklin.zip
 ./scripts/uninstall.sh   # remove the app and sudoers rule, restore sleep
 ```
+
+See [docs/TESTING.md](docs/TESTING.md) for what the tests cover and the checklist to run by hand before a release.
 
 The app icon lives in `Icon/`: edit `icon.svg`, then export it as `icon-1024.png` and rebuild `Bruklin.icns` (for example with `iconutil` on a Mac).
 

@@ -7,4 +7,4 @@ pkill -x bruklin || true
 rm -rf "/Applications/brüklin.app"
 cp -R "build/brüklin.app" /Applications/
 open "/Applications/brüklin.app"
-echo "Installed. Look for the moon icon in your menu bar."
+echo "Installed. Look for the zzz icon in your menu bar."

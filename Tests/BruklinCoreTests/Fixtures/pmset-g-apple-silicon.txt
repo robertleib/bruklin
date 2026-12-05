@@ -1,0 +1,16 @@
+System-wide power settings:
+ SleepDisabled		1
+Currently in use:
+ standby              1
+ Sleep On Power Button 1
+ hibernatefile        /var/vm/sleepimage
+ powernap             1
+ networkoversleep     0
+ disksleep            0
+ sleep                0 (sleep prevented by caffeinate, coreaudiod, coreaudiod)
+ hibernatemode        3
+ ttyskeepawake        1
+ displaysleep         20
+ tcpkeepalive         1
+ powermode            2
+ womp                 1

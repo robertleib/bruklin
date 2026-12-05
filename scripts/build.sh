@@ -16,11 +16,12 @@ APP="build/brüklin.app"   # folder name is what Finder shows
 
 rm -rf build && mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 
+# One release build per architecture (works with just the Command Line Tools), then merge.
 for arch in arm64 x86_64; do
-  swiftc -O -target "$arch-apple-macos11.0" -o "build/bruklin-$arch" Sources/Bruklin.swift -framework Cocoa
+  swift build -c release --arch "$arch" --product bruklin
 done
-lipo -create -output "$APP/Contents/MacOS/bruklin" build/bruklin-arm64 build/bruklin-x86_64
-rm build/bruklin-arm64 build/bruklin-x86_64
+lipo -create -output "$APP/Contents/MacOS/bruklin" \
+  .build/arm64-apple-macosx/release/bruklin .build/x86_64-apple-macosx/release/bruklin
 cp Icon/Bruklin.icns "$APP/Contents/Resources/Bruklin.icns"
 
 cat > "$APP/Contents/Info.plist" <<PLIST
