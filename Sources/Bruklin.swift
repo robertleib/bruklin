@@ -119,7 +119,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         }
         menu.addItem(.separator())
 
-        menu.addItem(item("Lock Screen Now", #selector(lockNow), key: "l"))
+        menu.addItem(item("Lock Screen Now", #selector(lockNow)))
+        menu.addItem(label("Tip: ⌃⌘Q locks from anywhere"))
         if let ds = Power.displaySleepMinutes() {
             menu.addItem(label(ds == 0 ? "Screen never turns off by itself" : "Screen turns off after \(ds) min idle"))
         }
