@@ -11,7 +11,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 
 VERSION="${VERSION:-1.0.0}"
-BUNDLE_ID="${BUNDLE_ID:-app.brooklyn.menubar}"
+BUNDLE_ID="${BUNDLE_ID:-com.robertleib.brooklyn}"
 APP=build/Brooklyn.app
 
 rm -rf build && mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
