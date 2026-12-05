@@ -48,9 +48,47 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     // MARK: - Menu
 
+    /// Menu bar icon while on: the Brooklyn Bridge, drawn in code so it stays crisp at any scale.
+    private static let bridgeIcon: NSImage = {
+        let img = NSImage(size: NSSize(width: 24, height: 16), flipped: false) { _ in
+            NSColor.black.setFill(); NSColor.black.setStroke()
+            // deck
+            NSBezierPath(rect: NSRect(x: 0, y: 3.5, width: 24, height: 1.5)).fill()
+            // towers with pointed (gothic) arch openings
+            for x in [6.0, 18.0] {
+                let t = NSBezierPath()
+                t.move(to: NSPoint(x: x - 2, y: 0.5)); t.line(to: NSPoint(x: x + 2, y: 0.5))
+                t.line(to: NSPoint(x: x + 2, y: 15)); t.line(to: NSPoint(x: x - 2, y: 15)); t.close()
+                // pointed arch opening, wound the other way so nonzero fill leaves it empty
+                t.move(to: NSPoint(x: x - 0.9, y: 5)); t.line(to: NSPoint(x: x - 0.9, y: 10))
+                t.line(to: NSPoint(x: x, y: 12)); t.line(to: NSPoint(x: x + 0.9, y: 10))
+                t.line(to: NSPoint(x: x + 0.9, y: 5)); t.close()
+                t.windingRule = .nonZero; t.fill()
+            }
+            // main cables
+            let c = NSBezierPath(); c.lineWidth = 1.1
+            c.move(to: NSPoint(x: 0, y: 6.5)); c.curve(to: NSPoint(x: 6, y: 14), controlPoint1: NSPoint(x: 3, y: 7.5), controlPoint2: NSPoint(x: 5, y: 11))
+            c.move(to: NSPoint(x: 6, y: 14)); c.curve(to: NSPoint(x: 18, y: 14), controlPoint1: NSPoint(x: 10, y: 5.5), controlPoint2: NSPoint(x: 14, y: 5.5))
+            c.move(to: NSPoint(x: 18, y: 14)); c.curve(to: NSPoint(x: 24, y: 6.5), controlPoint1: NSPoint(x: 19, y: 11), controlPoint2: NSPoint(x: 21, y: 7.5))
+            c.stroke()
+            // suspenders
+            let s = NSBezierPath(); s.lineWidth = 0.6
+            for x in [9.0, 12.0, 15.0, 2.5, 21.5] {
+                let top: Double = (x == 12) ? 8.0 : (x == 2.5 || x == 21.5) ? 8.3 : 9.4
+                s.move(to: NSPoint(x: x, y: 5)); s.line(to: NSPoint(x: x, y: top))
+            }
+            s.stroke()
+            return true
+        }
+        img.isTemplate = true
+        img.accessibilityDescription = "brüklin: awake"
+        return img
+    }()
+
     private func refresh() {
-        let symbol = enabled ? "cup.and.saucer.fill" : "moon.zzz"
-        let image = NSImage(systemSymbolName: symbol, accessibilityDescription: enabled ? "brüklin: awake" : "brüklin: off")
+        let image = enabled
+            ? Self.bridgeIcon
+            : NSImage(systemSymbolName: "zzz", accessibilityDescription: "brüklin: off")
         image?.isTemplate = true
         statusItem.button?.image = image
         statusItem.button?.toolTip = enabled ? "No sleep till brüklin" : "brüklin (off)"
@@ -179,17 +217,17 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         let a = NSAlert()
         a.messageText = "Welcome to brüklin"
         a.informativeText = """
-        brüklin lives in your menu bar (the moon icon). Turn it on and your Mac keeps running \
-        even with the lid closed. The screen still turns off and locks.
+        brüklin lives in your menu bar (the zzz icon, which turns into a bridge while it is on). \
+        Turn it on and your Mac keeps running even with the lid closed. The screen still turns off and locks.
 
         Changing sleep needs administrator rights. brüklin can add a rule that lets it do just \
         that one thing without asking for your password each time. Otherwise it will ask whenever \
-        you switch it on or off.
+        you switch it on or off. You can set this up later from Settings in the menu.
 
         Tip: in Lock Screen settings, set "Require password" to Immediately.
         """
         a.addButton(withTitle: "Set Up (one password prompt)")
-        a.addButton(withTitle: "Ask Every Time")
+        a.addButton(withTitle: "Not Now").keyEquivalent = "\u{1b}"   // Esc cancels
         if a.runModal() == .alertFirstButtonReturn { setupPasswordless() }
     }
 
