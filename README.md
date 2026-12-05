@@ -1,3 +1,5 @@
+<p align="center"><img src="Icon/icon-1024.png" width="160" alt="Brooklyn icon: a wide-awake crescent moon over a suspension bridge at night"></p>
+
 # Brooklyn
 
 **No sleep till Brooklyn.** A tiny macOS menu bar app that keeps your Mac running with the lid closed, so long jobs keep going: builds, downloads, or a Claude Code session you're steering from your phone.
@@ -40,6 +42,8 @@ You need the Xcode Command Line Tools (`xcode-select --install`).
 ./scripts/build.sh       # just build: build/Brooklyn.app and build/Brooklyn.zip
 ./scripts/uninstall.sh   # remove the app and sudoers rule, restore sleep
 ```
+
+The app icon lives in `Icon/`: edit `icon.svg`, then export it as `icon-1024.png` and rebuild `Brooklyn.icns` (for example with `iconutil` on a Mac).
 
 To share builds without the Gatekeeper prompt, sign and notarize them with an Apple Developer account. See the comments at the top of `scripts/build.sh`.
 

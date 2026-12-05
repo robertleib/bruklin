@@ -21,6 +21,7 @@ for arch in arm64 x86_64; do
 done
 lipo -create -output "$APP/Contents/MacOS/Brooklyn" build/Brooklyn-arm64 build/Brooklyn-x86_64
 rm build/Brooklyn-arm64 build/Brooklyn-x86_64
+cp Icon/Brooklyn.icns "$APP/Contents/Resources/Brooklyn.icns"
 
 cat > "$APP/Contents/Info.plist" <<PLIST
 <?xml version="1.0" encoding="UTF-8"?>
@@ -35,6 +36,7 @@ cat > "$APP/Contents/Info.plist" <<PLIST
   <key>CFBundleVersion</key><string>${VERSION}</string>
   <key>LSMinimumSystemVersion</key><string>11.0</string>
   <key>LSUIElement</key><true/>
+  <key>CFBundleIconFile</key><string>Brooklyn</string>
   <key>NSHumanReadableCopyright</key><string>No sleep till Brooklyn.</string>
 </dict></plist>
 PLIST
