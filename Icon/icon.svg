@@ -1,28 +1,21 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <!-- Text is set in Inter Display Black. Other fonts will change the look,
+       so edit and export on a machine that has Inter installed. -->
   <defs>
     <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#0b1033"/>
-      <stop offset="0.55" stop-color="#2a1b5e"/>
-      <stop offset="1" stop-color="#e2683c"/>
+      <stop offset="0.6" stop-color="#2a1b5e"/>
+      <stop offset="1" stop-color="#b8503a"/>
     </linearGradient>
-    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
-      <stop offset="0" stop-color="#ffe9a8" stop-opacity="0.35"/>
-      <stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="moon" x1="0" y1="0" x2="1" y2="1">
+    <linearGradient id="ink" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#fff6d6"/>
-      <stop offset="1" stop-color="#ffd36b"/>
+      <stop offset="1" stop-color="#ffc85a"/>
     </linearGradient>
-    <clipPath id="squircle">
-      <rect x="100" y="100" width="824" height="824" rx="185" ry="185"/>
-    </clipPath>
-    <mask id="crescent">
-      <rect width="1024" height="1024" fill="black"/>
-      <circle cx="560" cy="380" r="175" fill="white"/>
-      <circle cx="650" cy="320" r="150" fill="black"/>
-    </mask>
     <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
       <feDropShadow dx="0" dy="14" stdDeviation="18" flood-color="#000" flood-opacity="0.35"/>
+    </filter>
+    <filter id="textglow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="6" stdDeviation="10" flood-color="#000" flood-opacity="0.45"/>
     </filter>
   </defs>
 
@@ -30,53 +23,10 @@
     <rect x="100" y="100" width="824" height="824" rx="185" ry="185" fill="url(#sky)"/>
   </g>
 
-  <g clip-path="url(#squircle)">
-    <!-- stars -->
-    <g fill="#fff">
-      <circle cx="230" cy="230" r="6"/><circle cx="330" cy="180" r="4"/>
-      <circle cx="790" cy="220" r="5"/><circle cx="820" cy="400" r="4"/>
-      <circle cx="260" cy="420" r="4"/><circle cx="740" cy="520" r="3"/>
-      <circle cx="380" cy="300" r="3"/><circle cx="180" cy="330" r="3"/>
-    </g>
-    <!-- moon glow + crescent -->
-    <circle cx="545" cy="390" r="290" fill="url(#glow)"/>
-    <rect width="1024" height="1024" fill="url(#moon)" mask="url(#crescent)"/>
-    <!-- wide-awake eye on the moon -->
-    <g transform="translate(452 425) scale(0.82)">
-      <path d="M-62 0 Q0 -52 62 0 Q0 52 -62 0 Z" fill="#fff" stroke="#2a1b5e" stroke-width="9" stroke-linejoin="round"/>
-      <circle cx="4" cy="0" r="24" fill="#2a1b5e"/>
-      <circle cx="12" cy="-8" r="8" fill="#fff"/>
-    </g>
-
-    <!-- bridge cables (behind towers) -->
-    <g fill="none" stroke="#120a2e" stroke-width="7" stroke-linecap="round">
-      <path d="M90 700 Q210 860 300 655"/>
-      <path d="M300 655 Q512 900 724 655"/>
-      <path d="M724 655 Q814 860 934 700"/>
-    </g>
-    <g stroke="#120a2e" stroke-width="3" opacity="0.8">
-      <line x1="360" y1="700" x2="360" y2="800"/><line x1="420" y1="735" x2="420" y2="800"/>
-      <line x1="480" y1="752" x2="480" y2="800"/><line x1="544" y1="752" x2="544" y2="800"/>
-      <line x1="604" y1="735" x2="604" y2="800"/><line x1="664" y1="700" x2="664" y2="800"/>
-    </g>
-    <!-- bridge towers with twin gothic arches -->
-    <g fill="#120a2e">
-      <path d="M248 940 V660 L260 640 H340 L352 660 V940 Z
-               M268 800 V735 Q268 700 285 700 Q298 700 298 735 V800 Z
-               M302 800 V735 Q302 700 315 700 Q332 700 332 735 V800 Z" fill-rule="evenodd"/>
-      <path d="M672 940 V660 L684 640 H764 L776 660 V940 Z
-               M692 800 V735 Q692 700 709 700 Q722 700 722 735 V800 Z
-               M726 800 V735 Q726 700 739 700 Q756 700 756 735 V800 Z" fill-rule="evenodd"/>
-      <!-- deck -->
-      <rect x="90" y="800" width="844" height="20"/>
-      <!-- water -->
-      <rect x="90" y="820" width="844" height="120" fill="#1a1040"/>
-    </g>
-    <!-- moon reflection on water -->
-    <g stroke="#ffd36b" stroke-linecap="round" opacity="0.7">
-      <line x1="470" y1="855" x2="560" y2="855" stroke-width="6"/>
-      <line x1="490" y1="880" x2="545" y2="880" stroke-width="5"/>
-      <line x1="505" y1="903" x2="530" y2="903" stroke-width="4"/>
-    </g>
+  <g font-family="'Inter Display', Inter, 'Helvetica Neue', Arial, sans-serif" font-weight="900"
+     fill="url(#ink)" text-anchor="middle" filter="url(#textglow)">
+    <text x="512" y="415" font-size="190" letter-spacing="6">NO</text>
+    <text x="512" y="600" font-size="190" textLength="640" lengthAdjust="spacingAndGlyphs">SLEEP</text>
+    <text x="512" y="785" font-size="190" textLength="460" lengthAdjust="spacingAndGlyphs">TILL</text>
   </g>
 </svg>

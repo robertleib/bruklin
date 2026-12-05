@@ -1,11 +1,12 @@
-// Brooklyn — No Sleep till Brooklyn.
+// brüklin — No sleep till brüklin.
+// (A nod to the Beastie Boys' "No Sleep till brüklin.")
 //
 // A tiny macOS menu bar app that keeps your Mac awake, even with the lid closed,
 // so long-running work (builds, downloads, AI coding agents reachable from your
 // phone) keeps going. The screen still turns off and locks as usual.
 //
 // How it works: `pmset -a disablesleep 1` stops the system from sleeping,
-// including on lid close. That needs root, so Brooklyn can install a narrow
+// including on lid close. That needs root, so brüklin can install a narrow
 // sudoers rule (only `pmset -a disablesleep 0|1`), or asks for your password.
 
 import Cocoa
@@ -49,10 +50,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     private func refresh() {
         let symbol = enabled ? "cup.and.saucer.fill" : "moon.zzz"
-        let image = NSImage(systemSymbolName: symbol, accessibilityDescription: enabled ? "Brooklyn: awake" : "Brooklyn: off")
+        let image = NSImage(systemSymbolName: symbol, accessibilityDescription: enabled ? "brüklin: awake" : "brüklin: off")
         image?.isTemplate = true
         statusItem.button?.image = image
-        statusItem.button?.toolTip = enabled ? "No sleep till Brooklyn" : "Brooklyn (off)"
+        statusItem.button?.toolTip = enabled ? "No sleep till brüklin" : "brüklin (off)"
 
         let menu = NSMenu()
         var status = enabled ? "Staying awake — lid can close" : "Off — normal sleep"
@@ -66,7 +67,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         }
         menu.addItem(.separator())
 
-        menu.addItem(item(enabled ? "Let It Sleep" : "No Sleep till Brooklyn", #selector(toggle), key: "b"))
+        menu.addItem(item(enabled ? "Let It Sleep" : "No Sleep till brüklin", #selector(toggle), key: "b"))
         if !enabled {
             let timed = NSMenuItem(title: "Stay Awake For…", action: nil, keyEquivalent: "")
             let sub = NSMenu()
@@ -104,11 +105,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             sm.addItem(item("Remove Passwordless Toggle", #selector(removePasswordless)))
         }
         sm.addItem(.separator())
-        sm.addItem(item("About Brooklyn", #selector(showAbout)))
+        sm.addItem(item("About brüklin", #selector(showAbout)))
         settings.submenu = sm
         menu.addItem(settings)
 
-        menu.addItem(item("Quit Brooklyn (restores sleep)", #selector(quit), key: "q"))
+        menu.addItem(item("Quit brüklin (restores sleep)", #selector(quit), key: "q"))
         statusItem.menu = menu
     }
 
@@ -140,7 +141,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             if SMAppService.mainApp.status == .enabled { try SMAppService.mainApp.unregister() }
             else { try SMAppService.mainApp.register() }
         } catch {
-            alert("Couldn't change Open at Login", "Move Brooklyn to your Applications folder and try again.\n\n\(error.localizedDescription)")
+            alert("Couldn't change Open at Login", "Move brüklin to your Applications folder and try again.\n\n\(error.localizedDescription)")
         }
         refresh()
     }
@@ -148,7 +149,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     @objc private func setupPasswordless() {
         if Power.passwordlessInstalled() { return }
         if Power.installPasswordless() {
-            alert("All set", "Brooklyn can now switch sleep on and off without asking for your password.")
+            alert("All set", "brüklin can now switch sleep on and off without asking for your password.")
         }
         refresh()
     }
@@ -167,7 +168,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     @objc private func showAbout() {
         NSApp.activate(ignoringOtherApps: true)
         NSApp.orderFrontStandardAboutPanel(options: [
-            .credits: NSAttributedString(string: "No sleep till Brooklyn.\nKeeps your Mac awake with the lid closed, while the screen still locks.")
+            .credits: NSAttributedString(string: "No sleep till brüklin.\nKeeps your Mac awake with the lid closed, while the screen still locks.")
         ])
     }
 
@@ -176,12 +177,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private func showWelcome() {
         NSApp.activate(ignoringOtherApps: true)
         let a = NSAlert()
-        a.messageText = "Welcome to Brooklyn"
+        a.messageText = "Welcome to brüklin"
         a.informativeText = """
-        Brooklyn lives in your menu bar (the moon icon). Turn it on and your Mac keeps running \
+        brüklin lives in your menu bar (the moon icon). Turn it on and your Mac keeps running \
         even with the lid closed. The screen still turns off and locks.
 
-        Changing sleep needs administrator rights. Brooklyn can add a rule that lets it do just \
+        Changing sleep needs administrator rights. brüklin can add a rule that lets it do just \
         that one thing without asking for your password each time. Otherwise it will ask whenever \
         you switch it on or off.
 
@@ -215,7 +216,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     // With sleep disabled, closing the lid no longer sleeps the Mac, so it would not
-    // lock either. While Brooklyn is on, watch the lid and turn the display off
+    // lock either. While brüklin is on, watch the lid and turn the display off
     // (which locks the screen) the moment it closes.
     private func updateLidWatcher() {
         lidTimer?.invalidate(); lidTimer = nil
@@ -233,7 +234,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         if enabled, autoOffOnLowBattery, let b = Power.battery(), !b.onAC, b.percent <= lowBatteryPercent {
             set(false, until: nil)
             let n = NSUserNotification()   // deprecated but needs no permission setup
-            n.title = "Brooklyn turned off"
+            n.title = "brüklin turned off"
             n.informativeText = "Battery at \(b.percent)%. Normal sleep is back on."
             NSUserNotificationCenter.default.deliver(n)
         }
@@ -244,7 +245,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 // MARK: - System helpers
 
 enum Power {
-    static let sudoersPath = "/etc/sudoers.d/brooklyn"
+    static let sudoersPath = "/etc/sudoers.d/bruklin"
 
     @discardableResult
     static func run(_ path: String, _ args: [String]) -> (status: Int32, output: String) {
@@ -281,7 +282,7 @@ enum Power {
         let user = NSUserName()
         guard user.range(of: #"^[A-Za-z0-9._-]+$"#, options: .regularExpression) != nil else { return false }
         let rule = "\(user) ALL=(root) NOPASSWD: /usr/bin/pmset -a disablesleep 1, /usr/bin/pmset -a disablesleep 0"
-        let tmp = "/tmp/brooklyn-sudoers-\(UUID().uuidString)"
+        let tmp = "/tmp/bruklin-sudoers-\(UUID().uuidString)"
         let cmd = "printf '%s\\n' '\(rule)' > \(tmp) && /usr/sbin/visudo -cf \(tmp) && " +
                   "/usr/bin/install -m 0440 -o root -g wheel \(tmp) \(sudoersPath); rc=$?; rm -f \(tmp); exit $rc"
         return runAsAdmin(cmd)

@@ -3,8 +3,8 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 ./scripts/build.sh
-pkill -x Brooklyn || true
-rm -rf /Applications/Brooklyn.app
-cp -R build/Brooklyn.app /Applications/
-open /Applications/Brooklyn.app
+pkill -x bruklin || true
+rm -rf "/Applications/brüklin.app"
+cp -R "build/brüklin.app" /Applications/
+open "/Applications/brüklin.app"
 echo "Installed. Look for the moon icon in your menu bar."
